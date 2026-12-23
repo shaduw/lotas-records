@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lotas Records | Beats By August</title>
-<meta name="description" content="Lotas Records. Beats By August: listen, lease and buy, plus records produced for Lil Durk, NoCap and Shordie Shordie.">
-<meta property="og:title" content="Lotas Records | Beats By August">
+<title>Lotas Records | Beats By Young Cutta</title>
+<meta name="description" content="Lotas Records. Beats By Young Cutta: listen, lease and buy, plus records produced for Lil Durk, NoCap and Shordie Shordie.">
+<meta property="og:title" content="Lotas Records | Beats By Young Cutta">
 <meta property="og:description" content="Listen, lease and buy beats. Records produced for Lil Durk, NoCap and Shordie Shordie.">
 <meta property="og:type" content="website">
 <!-- Test version: at launch, remove the robots line and change the two addresses below to https://lotasrecords.com/ -->
@@ -13,8 +13,10 @@
 <meta property="og:url" content="https://shaduw.github.io/lotas-records/">
 <meta property="og:image" content="https://shaduw.github.io/lotas-records/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.beatstars.com https://open.spotify.com; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://player.beatstars.com https://www.beatstars.com https://open.spotify.com; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +56,7 @@
         <circle r="100" fill="#fff"/>
         <circle r="96" fill="none" stroke="#000" stroke-width=".8"/>
         <path id="arc" d="M0 80A80 80 0 1 1 .01 80" fill="none"/>
-        <text><textPath href="#arc" textLength="488" lengthAdjust="spacing">Lotas Records, Beats By August, Lotas Records, Beats By August, </textPath></text>
+        <text><textPath href="#arc" textLength="488" lengthAdjust="spacing">Lotas Records, Beats By Young Cutta, Lotas Records, Beats By Young Cutta, </textPath></text>
         <svg x="-34" y="-39" width="68" height="78"><use href="#lr"/></svg>
       </svg>
       <span class="spindle" aria-hidden="true"></span>
@@ -79,13 +81,14 @@
   <section class="wrap" aria-labelledby="beats-title">
     <div class="box" id="beats">
       <div class="box-head">
-        <h2 id="beats-title">Beats By August</h2>
+        <h2 id="beats-title">Beats By Young Cutta</h2>
         <a class="btn inv" href="https://augustlr.beatstars.com/" target="_blank" rel="noopener">Full store on BeatStars</a>
       </div>
-      <div class="player">
+      <div class="player" id="playerBox">
         <iframe id="player" title="BeatStars player" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
-      <div class="tools">
+      <div class="store" id="store" hidden></div>
+      <div class="tools" id="tools">
         <label for="find">Find a beat</label>
         <input id="find" type="search" placeholder="Try Drake, YoungBoy or 160" autocomplete="off">
         <div class="sort" role="group" aria-label="Sort beats">
@@ -100,7 +103,7 @@
   </section>
 
   <section class="wrap" id="records" aria-labelledby="records-title">
-    <div class="head"><h2 id="records-title">Produced by August</h2><p>Credited as Young Cutta. Press play to hear them on Spotify.</p></div>
+    <div class="head"><h2 id="records-title">Produced by Young Cutta</h2><p>Press play to hear them on Spotify.</p></div>
     <div class="records" id="recordList"></div>
   </section>
 

@@ -9,6 +9,12 @@ const SOCIAL = [
   { name: 'Discord', note: 'Join the server', icon: 'discord', url: 'https://discord.gg/BTSzqGGmF' },
 ];
 
+// His BeatStars store number. With it, the whole BeatStars store (cart and checkout)
+// runs inside the page. Without it, the beat list below shows and Buy opens BeatStars.
+// Where to find it: BeatStars Studio > Features > Players > "Embeddable code",
+// the number after "storeId=".
+const BLAZE_STORE_ID = '';
+
 // Newest first. "path" is the end of the beat's BeatStars address.
 const BEATS = [
   { title: 'Mixtape', time: '02:34', bpm: 149, like: ['Chief Keef', 'Lil Baby'], path: 'mixtape-26830363' },

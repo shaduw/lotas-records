@@ -69,7 +69,18 @@
     });
   }
 
+  /* The full BeatStars store, once its number is in data.js */
+  const hasStore = /^\d+$/.test(BLAZE_STORE_ID);
+  if (hasStore) {
+    const f = make('iframe', { title: 'Beats By Young Cutta store on BeatStars', allow: 'autoplay; encrypted-media; payment' });
+    f.src = `https://player.beatstars.com/?storeId=${BLAZE_STORE_ID}`;
+    $('store').append(f);
+    $('store').hidden = false;
+    for (const id of ['tools', 'list', 'playerBox']) $(id).hidden = true;
+  }
+
   function choose(beat, reveal) {
+    if (hasStore && reveal) $('playerBox').hidden = false;
     live = beat;
     for (const [b, li] of rows) {
       li.classList.toggle('on', b === beat);
@@ -130,15 +141,17 @@
     };
   }
 
-  function drawDisc() {
+  const night = matchMedia('(prefers-color-scheme: dark)');
+  function drawDisc(force) {
     const c = $('disc');
+    const lift = night.matches ? 16 : 0;
     const size = Math.round(c.clientWidth * Math.min(devicePixelRatio || 1, 2));
-    if (!size || c.width === size) return;
+    if (!size || (c.width === size && force !== true)) return;
     c.width = c.height = size;
     const g = c.getContext('2d');
     const R = size / 2;
     g.translate(R, R);
-    g.fillStyle = '#070707';
+    g.fillStyle = night.matches ? '#141414' : '#070707';
     g.beginPath();
     g.arc(0, 0, R * 0.996, 0, 7);
     g.fill();
@@ -149,19 +162,20 @@
       g.arc(0, 0, r, 0, 7);
       g.stroke();
     };
-    ring(R * 0.988, 74, Math.max(1.5, R * 0.004));
+    ring(R * 0.988, night.matches ? 150 : 74, Math.max(1.5, R * 0.004));
     const step = Math.max(2, R / 260);
     for (const b of BEATS) {
       const rnd = seeded(b.title);
       let loud = 0.35;
       for (let r = b.r1 * R - step * 1.6; r > b.r0 * R + step * 1.6; r -= step) {
         if (rnd() < 0.16) loud = 0.15 + rnd() * 0.85;
-        ring(r, Math.round(20 + loud * 34 + rnd() * 10), step * 0.5);
+        ring(r, Math.round(20 + lift + loud * 34 + rnd() * 10), step * 0.5);
       }
     }
-    for (let r = INNER * R - step * 3; r > 0.35 * R; r -= step * 4) ring(r, 34, step * 0.5);
+    for (let r = INNER * R - step * 3; r > 0.35 * R; r -= step * 4) ring(r, 34 + lift, step * 0.5);
   }
-  new ResizeObserver(drawDisc).observe($('disc'));
+  new ResizeObserver(() => drawDisc()).observe($('disc'));
+  night.addEventListener('change', () => drawDisc(true));
 
   const deck = $('deck');
   const bandAt = (e) => {

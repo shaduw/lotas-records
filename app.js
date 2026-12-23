@@ -71,32 +71,40 @@
 
   /* The full BeatStars store, once its number is in data.js */
   const hasStore = /^\d+$/.test(BLAZE_STORE_ID);
+  const trackId = (beat) => beat.path.match(/\d+$/)[0];
+  // A fresh frame each time, so picking beats adds no steps to the Back button.
+  function openStore(beat) {
+    const f = make('iframe', { title: 'Beats By Young Cutta store on BeatStars', allow: 'autoplay; encrypted-media; payment', loading: beat ? 'eager' : 'lazy' });
+    f.src = `https://player.beatstars.com/?storeId=${BLAZE_STORE_ID}${beat ? `&trackId=${trackId(beat)}` : ''}`;
+    // BeatStars keeps building its page for a few seconds after it has loaded.
+    f.addEventListener('load', () => setTimeout(() => note.remove(), 4000));
+    const note = make('p', { className: 'wait', textContent: beat ? `Loading ${beat.title}…` : 'Loading the store…' });
+    $('store').replaceChildren(note, f);
+  }
   if (hasStore) {
-    const f = make('iframe', { title: 'Beats By Young Cutta store on BeatStars', allow: 'autoplay; encrypted-media; payment' });
-    f.src = `https://player.beatstars.com/?storeId=${BLAZE_STORE_ID}`;
-    $('store').append(f);
+    openStore();
     $('store').hidden = false;
     for (const id of ['tools', 'list', 'playerBox']) $(id).hidden = true;
   }
 
   function choose(beat, reveal) {
-    if (hasStore && reveal) $('playerBox').hidden = false;
     live = beat;
     for (const [b, li] of rows) {
       li.classList.toggle('on', b === beat);
       li.firstChild.setAttribute('aria-pressed', String(b === beat));
     }
-    // A fresh frame, so picking beats adds no steps to the Back button.
-    const old = $('player');
-    const next = old.cloneNode(false);
-    next.src = `https://www.beatstars.com/embed/track/?id=${beat.path.match(/\d+$/)[0]}`;
-    next.title = `BeatStars player: ${beat.title}`;
-    old.replaceWith(next);
+    if (!hasStore) {
+      const old = $('player');
+      const next = old.cloneNode(false);
+      next.src = `https://www.beatstars.com/embed/track/?id=${trackId(beat)}`;
+      next.title = `BeatStars player: ${beat.title}`;
+      old.replaceWith(next);
+    } else if (reveal) openStore(beat);
     setRing($('liveRing'), beat, 0.006);
     setArm(beat);
     if (reveal) {
-      const r = $('beats').querySelector('.player').getBoundingClientRect();
-      if (r.top < 70 || r.bottom > innerHeight) $('beats').scrollIntoView();
+      const r = $(hasStore ? 'store' : 'playerBox').getBoundingClientRect();
+      if (r.top < 70 || r.bottom > innerHeight) setTimeout(() => $('beats').scrollIntoView(), 80); // after the new frame is in, or it stops the scroll
     }
   }
 

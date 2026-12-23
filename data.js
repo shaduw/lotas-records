@@ -13,7 +13,7 @@ const SOCIAL = [
 // runs inside the page. Without it, the beat list below shows and Buy opens BeatStars.
 // Where to find it: BeatStars Studio > Features > Players > "Embeddable code",
 // the number after "storeId=".
-const BLAZE_STORE_ID = '';
+const BLAZE_STORE_ID = '153503';
 
 // Newest first. "path" is the end of the beat's BeatStars address.
 const BEATS = [

@@ -96,8 +96,9 @@ h2 { font-weight: 800; font-stretch: 122%; letter-spacing: -.035em; line-height:
 .player { margin-top: clamp(20px, 3vw, 40px); border: 1.500px solid #fff; border-radius: 16px; overflow: hidden; background: #0b0b09; }
 /* Asks for BeatStars' dark theme. BeatStars also tints the player with the main colour of the beat's cover, so a white cover makes it grey. */
 .player iframe { display: block; width: 100%; height: 140px; border: 0; color-scheme: dark; }
-.store { margin-top: clamp(20px, 3vw, 40px); border: 1.500px solid #fff; border-radius: 16px; overflow: hidden; background: #0b0b09; }
-.store iframe { display: block; width: 100%; height: min(820px, 88svh); border: 0; color-scheme: normal; }
+.store { position: relative; margin-top: clamp(20px, 3vw, 40px); border: 1.500px solid #fff; border-radius: 16px; overflow: hidden; background: #0b0b09; }
+.wait { position: absolute; inset: 0; display: grid; place-items: center; color: #b9b9b9; font-weight: 600; }
+.store iframe { position: relative; display: block; width: 100%; height: min(820px, 88svh); border: 0; color-scheme: normal; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 26px 0 12px; }
 .tools label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .tools input { flex: 1 1 260px; height: 48px; padding: 0 20px; border-radius: 99px; border: 1.500px solid #6e6e6e; background: none; color: #fff; }
